@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Canteen Wallet</title>
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Arial, sans-serif;
+        }
+
+        body{
+            background:#f5f7fb;
+        }
+
+        .navbar{
+            background:#2563eb;
+            color:white;
+            padding:20px;
+            text-align:center;
+            font-size:28px;
+            font-weight:bold;
+        }
+
+        .container{
+            width:90%;
+            max-width:1000px;
+            margin:40px auto;
+        }
+
+        .card{
+            background:white;
+            border-radius:15px;
+            padding:30px;
+            margin-bottom:25px;
+            box-shadow:0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .title{
+            font-size:24px;
+            margin-bottom:20px;
+            color:#2563eb;
+        }
+
+        .wallet-box{
+            display:flex;
+            flex-wrap:wrap;
+            gap:20px;
+            margin-bottom:25px;
+        }
+
+        .wallet{
+            flex:1;
+            min-width:250px;
+            background:#eff6ff;
+            padding:25px;
+            border-radius:12px;
+            text-align:center;
+        }
+
+        .wallet h3{
+            margin-bottom:10px;
+            color:#1e3a8a;
+        }
+
+        .money{
+            font-size:32px;
+            font-weight:bold;
+            color:#16a34a;
+        }
+
+        .form-group{
+            margin-bottom:15px;
+        }
+
+        .form-group label{
+            display:block;
+            margin-bottom:8px;
+            font-weight:bold;
+        }
+
+        .form-group input{
+            width:100%;
+            padding:12px;
+            border:1px solid #ccc;
+            border-radius:10px;
+            font-size:16px;
+        }
+
+        .btn{
+            width:100%;
+            margin-top:10px;
+            padding:14px;
+            border:none;
+            border-radius:10px;
+            background:#2563eb;
+            color:white;
+            cursor:pointer;
+            font-size:16px;
+            font-weight:bold;
+        }
+
+        .btn:hover{
+            background:#1d4ed8;
+        }
+
+        table{
+            width:100%;
+            border-collapse:collapse;
+        }
+
+        table th,
+        table td{
+            padding:15px;
+            border-bottom:1px solid #ddd;
+            text-align:center;
+        }
+
+        table th{
+            background:#2563eb;
+            color:white;
+        }
+
+        .empty{
+            text-align:center;
+            padding:20px;
+            color:gray;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="navbar">
+    Canteen Wallet System
+</div>
+
+<div class="container">
+
+    <!-- Wallet Information -->
+    <div class="card">
+
+        <div class="title">
+            Wallet Information
+        </div>
+
+        <div class="wallet-box">
+
+            <!-- Loop Wallet -->
+            <div class="wallet"
+                 th:each="wallet : ${wallets}">
+
+                <h3>
+                    Wallet ID:
+                    <span th:text="${wallet.id}"></span>
+                </h3>
+
+                <div class="money">
+                    <span th:text="${wallet.balance}"></span>
+                    VNĐ
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Transfer Form -->
+        <form action="/wallet/transfer"
+              method="post"
+              onsubmit="return transferAlert()">
+
+            <div class="form-group">
+
+                <label>
+                    From Wallet ID
+                </label>
+
+                <input type="number"
+                       name="fromWalletId"
+                       required>
+
+            </div>
+
+            <div class="form-group">
+
+                <label>
+                    To Wallet ID
+                </label>
+
+                <input type="number"
+                       name="toWalletId"
+                       required>
+
+            </div>
+
+            <div class="form-group">
+
+                <label>
+                    Amount
+                </label>
+
+                <input type="number"
+                       name="amount"
+                       required>
+
+            </div>
+
+            <button class="btn"
+                    type="submit">
+
+                Transfer Money
+
+            </button>
+
+        </form>
+
+    </div>
+
+    <!-- Transaction History -->
+    <div class="card">
+
+        <div class="title">
+            Transaction History
+        </div>
+
+        <table>
+
+            <tr>
+                <th>ID</th>
+                <th>Amount</th>
+                <th>Wallet ID</th>
+            </tr>
+
+            <!-- Loop Transaction -->
+            <tr th:each="t : ${transactions}">
+
+                <td th:text="${t.id}"></td>
+
+                <td>
+                    <span th:text="${t.amount}"></span>
+                    VNĐ
+                </td>
+
+                <td th:text="${t.wallet.id}"></td>
+
+            </tr>
+
+        </table>
+
+        <!-- Không có dữ liệu -->
+        <div class="empty"
+             th:if="${#lists.isEmpty(transactions)}">
+
+            No transaction history found
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+    function transferAlert(){
+
+        alert("Transfer request sent!");
+
+        return true;
+    }
+
+</script>
+
+</body>
+</html>
